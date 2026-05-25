@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عيد أضحى مبارك ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(20,10,10,.55),rgba(20,10,10,.55)),
+    url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+/* النجوم */
+
+.stars{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#fff;
+    border-radius:50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.2;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+
+}
+
+/* القمر */
+
+.moon{
+    position:absolute;
+    top:60px;
+    right:100px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#fff5c4;
+    box-shadow:
+    0 0 40px #ffe9a3,
+    0 0 90px #ffe9a3;
+}
+
+/* الفوانيس */
+
+.lantern{
+    position:absolute;
+    width:70px;
+    animation:swing 4s infinite ease-in-out;
+}
+
+.l1{
+    left:80px;
+    top:0;
+}
+
+.l2{
+    right:80px;
+    top:20px;
+}
+
+@keyframes swing{
+
+    0%,100%{
+        transform:rotate(4deg);
+    }
+
+    50%{
+        transform:rotate(-4deg);
+    }
+
+}
+
+/* الورود */
+
+.rose{
+    position:absolute;
+    width:170px;
+    bottom:0;
+    filter:drop-shadow(0 10px 15px rgba(0,0,0,.4));
+}
+
+.leftRose{
+    left:0;
+}
+
+.rightRose{
+    right:0;
+    transform:scaleX(-1);
+}
+
+/* الموبايل */
+
+.phone{
+    width:340px;
+    height:690px;
+    background:#111;
+    border-radius:45px;
+    padding:14px;
+    position:relative;
+    z-index:10;
+    box-shadow:0 30px 60px rgba(0,0,0,.6);
+}
+
+/* النوتش */
+
+.notch{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    width:130px;
+    height:28px;
+    background:#000;
+    border-radius:20px;
+    z-index:20;
+}
+
+.screen{
+    width:100%;
+    height:100%;
+    border-radius:35px;
+    overflow:hidden;
+    position:relative;
+    background:
+    linear-gradient(180deg,#3b0b20,#5e1733,#7d1d43);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+}
+
+/* زخارف */
+
+.pattern{
+    position:absolute;
+    width:110px;
+    opacity:.12;
+}
+
+.tl{
+    top:0;
+    left:0;
+}
+
+.tr{
+    top:0;
+    right:0;
+    transform:scaleX(-1);
+}
+
+.bl{
+    bottom:0;
+    left:0;
+    transform:scaleY(-1);
+}
+
+.br{
+    bottom:0;
+    right:0;
+    transform:scale(-1);
+}
+
+/* النصوص */
+
+h1{
+    color:#fff;
+    font-size:46px;
+    line-height:1.5;
+    text-shadow:0 5px 20px rgba(0,0,0,.35);
+    animation:fadeUp 1.2s ease;
+}
+
+.subtitle{
+    margin-top:18px;
+    color:#ffd7a1;
+    font-size:28px;
+    font-weight:700;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* الصفحة الثانية */
+
+#page2{
+    display:none;
+}
+
+.message{
+    color:#fff5e6;
+    font-size:20px;
+    line-height:1.9;
+    margin-top:20px;
+    margin-bottom:30px;
+    font-weight:600;
+}
+
+/* خانات الباسورد */
+
+.inputs{
+    display:flex;
+    gap:14px;
+    direction:ltr;
+    margin-bottom:30px;
+}
+
+.inputs input{
+    width:62px;
+    height:62px;
+    border:none;
+    border-radius:18px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(8px);
+    text-align:center;
+    font-size:30px;
+    color:#fff;
+    outline:none;
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* الزر */
+
+button{
+    padding:15px 60px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(180deg,#ffcf77,#e4a938);
+    color:#4b1a00;
+    font-size:22px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(255,207,119,.35);
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* زر الموسيقى */
+
+#musicBtn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    z-index:999;
+    padding:10px 16px;
+    border:none;
+    border-radius:40px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);
+    color:#fff;
+    font-size:15px;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+/* الصفحة الأخيرة */
+
+#final{
+    display:none;
+}
+
+#final h1{
+    font-size:44px;
+}
+
+#final p{
+    margin-top:22px;
+    color:#ffe0b6;
+    font-size:30px;
+    font-weight:700;
+}
+
+/* القلوب */
+
+.heart{
+    position:absolute;
+    color:#ffb3c7;
+    font-size:20px;
+    animation:float 6s infinite linear;
+    opacity:.8;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    30%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-700px);
+        opacity:0;
+    }
+
+}
+
+/* موبايل */
+
+@media(max-width:500px){
+
+    .phone{
+        width:92vw;
+        height:92vh;
+    }
+
+    h1{
+        font-size:40px;
+    }
+
+    #final h1{
+        font-size:36px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- النجوم -->
+<div class="stars"></div>
+
+<!-- القمر -->
+<div class="moon"></div>
+
+<!-- الفوانيس -->
+<img class="lantern l1" src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png">
+<img class="lantern l2" src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png">
+
+<!-- الورود -->
+<img class="rose leftRose" src="https://pngimg.com/d/rose_PNG669.png">
+<img class="rose rightRose" src="https://pngimg.com/d/rose_PNG669.png">
+
+<!-- الموسيقى -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<button id="musicBtn">
+    🎵 تشغيل الموسيقى
+</button>
+
+<!-- الموبايل -->
+<div class="phone">
+
+<div class="notch"></div>
+
+<div class="screen">
+
+<!-- زخارف -->
+<img class="pattern tl" src="https://cdn-icons-png.flaticon.com/512/7794/7794209.png">
+<img class="pattern tr" src="https://cdn-icons-png.flaticon.com/512/7794/7794209.png">
+<img class="pattern bl" src="https://cdn-icons-png.flaticon.com/512/7794/7794209.png">
+<img class="pattern br" src="https://cdn-icons-png.flaticon.com/512/7794/7794209.png">
+
+<!-- الصفحة الأولى -->
+<div id="page1">
+
+    <h1>
+        العيد مش عيد ❤️<br>
+        إلا وأنتِ فيه
+    </h1>
+
+    <div class="subtitle">
+        يا مريومتي ✨
+    </div>
+
+</div>
+
+<!-- الصفحة الثانية -->
+<div id="page2">
+
+    <h1 style="font-size:38px">
+        عيد أضحى مبارك 🌙
+    </h1>
+
+    <div class="message">
+        ادخلي كلمة المرور السرية<br>
+        لرؤية مفاجأة العيد الخاصة بك ❤️
+    </div>
+
+    <div class="inputs">
+
+        <input type="password" maxlength="1">
+        <input type="password" maxlength="1">
+        <input type="password" maxlength="1">
+        <input type="password" maxlength="1">
+
+    </div>
+
+    <button onclick="checkPassword()">
+        فتح ✨
+    </button>
+
+</div>
+
+<!-- الصفحة الأخيرة -->
+<div id="final">
+
+    <h1>
+        كل عيد وأنتِ ❤️<br>
+        أجمل أعيادي
+    </h1>
+
+    <p>
+        وجودك هو فرحتي الحقيقية ✨
+    </p>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* النجوم */
+
+const starsContainer = document.querySelector(".stars");
+
+for(let i=0;i<80;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+
+    star.style.animationDelay = Math.random()*5 + "s";
+
+    starsContainer.appendChild(star);
+
+}
+
+/* القلوب */
+
+for(let i=0;i<20;i++){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "%";
+
+    heart.style.bottom = "-50px";
+
+    heart.style.animationDelay = Math.random()*6 + "s";
+
+    document.body.appendChild(heart);
+
+}
+
+/* فتح صفحة الباسورد */
+
+setTimeout(()=>{
+
+    document.getElementById("page1").style.display="none";
+
+    document.getElementById("page2").style.display="flex";
+
+    document.getElementById("page2").style.flexDirection="column";
+
+},3500);
+
+/* خانات الباسورد */
+
+const inputs = document.querySelectorAll(".inputs input");
+
+/* تنقل تلقائي */
+
+inputs.forEach((input,index)=>{
+
+    input.addEventListener("input",()=>{
+
+        input.value = input.value.replace(/[^0-9]/g,'');
+
+        if(input.value.length === 1){
+
+            if(index < inputs.length - 1){
+
+                inputs[index + 1].focus();
+
+            }
+
+        }
+
+        if(index === inputs.length - 1){
+
+            let password = "";
+
+            inputs.forEach(inp=>{
+                password += inp.value;
+            });
+
+            if(password.length === 4){
+
+                checkPassword();
+
+            }
+
+        }
+
+    });
+
+});
+
+/* رجوع تلقائي */
+
+inputs.forEach((input,index)=>{
+
+    input.addEventListener("keydown",(e)=>{
+
+        if(e.key === "Backspace" && input.value === ""){
+
+            if(index > 0){
+
+                inputs[index - 1].focus();
+
+            }
+
+        }
+
+    });
+
+});
+
+/* فحص الباسورد */
+
+function checkPassword(){
+
+    let password = "";
+
+    inputs.forEach(input=>{
+        password += input.value;
+    });
+
+    if(password === "2112"){
+
+        document.getElementById("page2").style.display="none";
+
+        document.getElementById("final").style.display="block";
+
+    }else{
+
+        alert("الباسورد غلط 💔");
+
+        inputs.forEach(input=>{
+            input.value = "";
+        });
+
+        inputs[0].focus();
+
+    }
+
+}
+
+/* الموسيقى */
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let isPlaying = false;
+
+musicBtn.onclick = () => {
+
+    if(!isPlaying){
+
+        music.play();
+
+        musicBtn.innerHTML = "⏸ إيقاف الموسيقى";
+
+        isPlaying = true;
+
+    }else{
+
+        music.pause();
+
+        musicBtn.innerHTML = "🎵 تشغيل الموسيقى";
+
+        isPlaying = false;
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
